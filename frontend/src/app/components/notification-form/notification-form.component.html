@@ -1,0 +1,67 @@
+<div class="card">
+  <h1 class="card-header">Notification Form</h1>
+
+  <div class="card-body">
+
+    <div class="alert alert-success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="alert alert-error" *ngIf="errorMessages.length > 0">
+      <ul>
+        <li *ngFor="let msg of errorMessages">{{ msg }}</li>
+      </ul>
+    </div>
+
+    <div class="alert alert-error" *ngIf="supervisorsLoadError">
+      {{ supervisorsLoadError }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input id="firstName" type="text" formControlName="firstName"
+                 [class.invalid]="f['firstName'].invalid && f['firstName'].touched">
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" type="text" formControlName="lastName"
+                 [class.invalid]="f['lastName'].invalid && f['lastName'].touched">
+        </div>
+      </div>
+
+      <div class="preference-label">How would you prefer to be notified?</div>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email"
+                 [class.invalid]="f['email'].invalid && f['email'].touched">
+        </div>
+        <div class="field">
+          <label for="phoneNumber">Phone Number</label>
+          <input id="phoneNumber" type="text" formControlName="phoneNumber"
+                 [class.invalid]="f['phoneNumber'].invalid && f['phoneNumber'].touched">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="supervisor">Supervisor</label>
+        <select id="supervisor" formControlName="supervisor"
+                [class.invalid]="f['supervisor'].invalid && f['supervisor'].touched">
+          <option value="" disabled>{{ loadingSupervisors ? 'Loading...' : 'Select...' }}</option>
+          <option *ngFor="let s of supervisors" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" [disabled]="submitting">
+          {{ submitting ? 'Submitting...' : 'Submit' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
